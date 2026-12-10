@@ -4,8 +4,30 @@
   "description": "Keeps pi coding agent sessions resumable — repairs malformed tool calls and scrubs poisoned history before it is replayed to any provider.",
   "license": "MIT",
   "type": "module",
-  "keywords": ["pi-package", "pi-extension", "session", "tool-call"],
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-coding-agent",
+    "session",
+    "tool-call",
+    "session-recovery"
+  ],
   "pi": {
-    "extensions": ["extensions/pi-repair-session.ts"]
-  }
+    "extensions": [
+      "extensions/pi-repair-session.ts"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VadimAib/pi-repair-session.git"
+  },
+  "homepage": "https://github.com/VadimAib/pi-repair-session#readme",
+  "bugs": {
+    "url": "https://github.com/VadimAib/pi-repair-session/issues"
+  },
+  "files": [
+    "extensions/",
+    "README.md",
+    "LICENSE"
+  ]
 }
