@@ -1,4 +1,9 @@
 node_modules/
 *.log
 .DS_Store
-DEVELOPMENT.md
+
+# BEGIN pi-dev-workspace
+.dev/
+AGENTS.md
+.pi/skills/
+# END pi-dev-workspace
