@@ -149,19 +149,31 @@ export function scrubHistory(
 // ---------------------------------------------------------------------------
 
 export default function sessionGuard(pi: ExtensionAPI): void {
+  // The `context` hook fires before EVERY request, so a poisoned entry would
+  // otherwise re-log the same note on every turn. Report each distinct scrub
+  // once per session; set PI_REPAIR_SESSION_DEBUG=1 to log every occurrence.
+  const debug = !!process.env.PI_REPAIR_SESSION_DEBUG;
+  const reported = new Set<string>();
+  const report = (note: string): void => {
+    if (debug) return log(note);
+    if (reported.has(note)) return;
+    reported.add(note);
+    log(note);
+  };
+
   pi.on("message_end", async (event) => {
     const msg = event.message as { role?: string; content?: unknown };
     if (!msg || msg.role !== "assistant" || !Array.isArray(msg.content)) return;
     const { content, changed, note } = repairAssistantContent(msg.content as unknown[]);
     if (!changed) return;
-    log(note ?? "");
+    report(note ?? "");
     return { message: { ...(event.message as object), content } };
   });
 
   pi.on("context", async (event) => {
     const { messages, changed, note } = scrubHistory(event.messages as unknown[]);
     if (!changed) return;
-    log(note ?? "");
+    report(note ?? "");
     return { messages: messages as unknown[] };
   });
 
