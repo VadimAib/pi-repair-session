@@ -1,0 +1,11 @@
+{
+  "name": "pi-repair-session",
+  "version": "0.1.0",
+  "description": "Keeps pi coding agent sessions resumable — repairs malformed tool calls and scrubs poisoned history before it is replayed to any provider.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["pi-package", "pi-extension", "session", "tool-call"],
+  "pi": {
+    "extensions": ["extensions/pi-repair-session.ts"]
+  }
+}
