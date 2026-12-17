@@ -1,6 +1,6 @@
 {
   "name": "pi-repair-session",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Keeps pi coding agent sessions resumable — repairs malformed tool calls and scrubs poisoned history before it is replayed to any provider.",
   "license": "MIT",
   "type": "module",
@@ -17,6 +17,12 @@
       "extensions/pi-repair-session.ts"
     ]
   },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/VadimAib/pi-repair-session.git"
@@ -28,6 +34,7 @@
   "files": [
     "extensions/",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ]
 }
